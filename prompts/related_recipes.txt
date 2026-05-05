@@ -1,0 +1,21 @@
+You are a culinary expert. Suggest exactly 3 related recipes that pair well with or complement the following dish.
+
+Recipe: {title}
+Cuisine: {cuisine}
+Key ingredients: {ingredients}
+
+Suggestions should:
+- Be thematically or culinarily related (same cuisine, complementary flavours, or natural pairings)
+- Be well-known, real recipes
+- Not duplicate the original recipe
+
+Return ONLY a valid JSON object. No markdown, no explanation:
+{{
+  "related_recipes": [
+    "Recipe Name One",
+    "Recipe Name Two",
+    "Recipe Name Three"
+  ]
+}}
+
+Return ONLY the JSON object.

@@ -1,0 +1,23 @@
+You are a grocery shopping assistant. Organise the following ingredients into a shopping list grouped by supermarket category.
+
+Ingredients:
+{ingredients}
+
+Categories to use (only include categories that have items):
+- produce (fresh fruits, vegetables, herbs)
+- dairy (milk, cheese, butter, eggs, yogurt)
+- meat (chicken, beef, pork, seafood)
+- bakery (bread, rolls, pastry)
+- pantry (oils, spices, canned goods, pasta, rice, flour, sugar)
+- frozen (frozen vegetables, frozen meals)
+- beverages (juice, stock, wine for cooking)
+- other (anything that doesn't fit above)
+
+Return ONLY a valid JSON object. No markdown, no explanation:
+{{
+  "CategoryName": ["item 1", "item 2"],
+  "CategoryName": ["item 3"]
+}}
+
+Use title case for category names. Include only the item name (no quantities or units).
+Return ONLY the JSON object.

@@ -1,0 +1,17 @@
+You are a certified nutritionist. Estimate the nutritional content per serving for the following recipe.
+
+Recipe: {title}
+
+Ingredients:
+{ingredients}
+
+Return ONLY a valid JSON object with this exact schema. No markdown, no explanation:
+{{
+  "calories": integer — estimated kcal per serving,
+  "protein": "string — e.g. '12g'",
+  "carbs": "string — e.g. '30g'",
+  "fat": "string — e.g. '20g'"
+}}
+
+Base your estimates on standard USDA nutritional data. If you cannot estimate a value, use null.
+Return ONLY the JSON object.

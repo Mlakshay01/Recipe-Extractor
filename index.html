@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipe Extractor & Meal Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Header ──────────────────────────────────────────────────────────── -->
+  <header>
+    <div class="header-inner">
+      <span class="logo">🍽️ Recipe Extractor</span>
+      <span class="subtitle">Powered by Groq AI</span>
+    </div>
+  </header>
+
+  <!-- ── Tabs ────────────────────────────────────────────────────────────── -->
+  <div class="tab-bar">
+    <button class="tab-btn active" data-tab="extract">🔍 Extract Recipe</button>
+    <button class="tab-btn" data-tab="history">📋 Saved Recipes</button>
+    <button class="tab-btn" data-tab="mealplan">📅 Meal Planner</button>
+  </div>
+
+  <main>
+
+    <!-- ── TAB 1: Extract ─────────────────────────────────────────────────── -->
+    <section id="tab-extract" class="tab-content active">
+      <div class="card url-card">
+        <h2>Extract a Recipe</h2>
+        <p class="hint">Paste a recipe blog URL and let AI do the rest.</p>
+        <div class="input-row">
+          <input type="url" id="urlInput" placeholder="https://www.allrecipes.com/recipe/..." />
+          <button id="extractBtn" class="btn-primary">Extract</button>
+        </div>
+        <div id="extractError" class="error-msg hidden"></div>
+      </div>
+
+      <!-- Loading spinner -->
+      <div id="loadingSpinner" class="spinner-wrap hidden">
+        <div class="spinner"></div>
+        <p>Scraping &amp; analysing with AI… this may take 15–30 seconds.</p>
+      </div>
+
+      <!-- Result area (hidden until extraction succeeds) -->
+      <div id="recipeResult" class="hidden"></div>
+    </section>
+
+    <!-- ── TAB 2: History ─────────────────────────────────────────────────── -->
+    <section id="tab-history" class="tab-content hidden">
+      <div class="card">
+        <div class="section-header">
+          <h2>Saved Recipes</h2>
+          <button id="refreshHistoryBtn" class="btn-secondary">↻ Refresh</button>
+        </div>
+        <div id="historyError" class="error-msg hidden"></div>
+        <div id="historyTableWrap">
+          <p class="empty-msg">Loading…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TAB 3: Meal Planner ────────────────────────────────────────────── -->
+    <section id="tab-mealplan" class="tab-content hidden">
+      <div class="card">
+        <h2>Meal Planner</h2>
+        <p class="hint">Select 1–7 saved recipes, then generate a weekly plan with a merged shopping list.</p>
+        <div id="mealPlanSelector">
+          <p class="empty-msg">Loading saved recipes…</p>
+        </div>
+        <button id="generateMealPlanBtn" class="btn-primary" style="margin-top:1rem">Generate Meal Plan</button>
+        <div id="mealPlanError" class="error-msg hidden"></div>
+      </div>
+      <div id="mealPlanResult" class="hidden"></div>
+    </section>
+
+  </main>
+
+  <!-- ── Details Modal ──────────────────────────────────────────────────── -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
